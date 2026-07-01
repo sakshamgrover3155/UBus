@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UBus Management</title>
+<link rel="icon" type="image/jpeg" href="https://ubus.chitkara.edu.in//student/images/fevicon.svg">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background:#eef1f5;
+    color:#2b2f38;
+  }
+
+  /* Top black strip */
+  .top-strip { height:6px; background:#1c1f26; }
+
+  /* Header */
+  header {
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 40px;
+    border-bottom:1px solid #e3e6ea;
+  }
+  .logo { display:flex; align-items:center; gap:10px;
+    width:170px; height:56px;
+ background-image: url("https://ubus.chitkara.edu.in/student/images/logo.png");
+}
+
+  nav { display:flex; gap:34px; }
+  nav a {
+    color:#222; text-decoration:none; font-weight:600; font-size:15px;
+  }
+  nav a:hover { color:#e02020; }
+
+  /* Container */
+  .page { max-width:1600px; margin:30px auto; padding:0 40px; }
+
+  /* Profile card */
+  .card {
+    background:#fff;
+    border-left:5px solid #e05a1c;
+    border-radius:4px;
+    box-shadow:0 1px 3px rgba(0,0,0,0.06);
+    padding:22px 28px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    margin-bottom:24px;
+  }
+  .avatar {
+    width:56px; height:56px; border-radius:50%;
+    background:#ccc center/cover no-repeat;
+    background-image: url("pic/PROFILE\ PIC.jpeg");
+    flex-shrink:0;
+  }
+  .profile-info .greeting {
+    font-size:19px; font-weight:700; color:#333;
+  }
+  .profile-info .line {
+    font-size:14px; color:#555; margin-top:2px; font-weight:600;
+  }
+
+  /* Receipt card */
+  .receipt-card {
+    background:#fff;
+    border-left:5px solid #e05a1c;
+    border-radius:4px;
+    box-shadow:0 1px 3px rgba(0,0,0,0.06);
+    padding:26px 32px 10px 32px;
+  }
+  .receipt-title {
+    font-size:24px; font-weight:700; color:#2b2f38; margin-bottom:18px;
+  }
+
+  .entry {
+    display:flex;
+    justify-content:space-between;
+    padding:22px 0;
+    border-top:1px solid #eceef1;
+  }
+  .entry:first-of-type { border-top:1px solid #eceef1; }
+
+  .entry-left .term {
+    color:#d94f2b; font-weight:700; font-size:15px; margin-bottom:8px;
+  }
+  .entry-left .addr {
+    font-size:14px; color:#333; line-height:1.5; margin-bottom:10px;
+  }
+  .entry-left .fee-line {
+    font-size:14px; color:#333; margin-top:4px;
+  }
+  .entry-left .fee-line b { font-weight:700; }
+  .due { color:#d21f1f; font-weight:700; }
+  .paid { color:#1c9d4b; font-weight:700; }
+  .valid { margin-top:12px; font-size:14px; color:#333; }
+  .valid span { color:#d94f2b; font-weight:700; }
+
+  .entry-right {
+    text-align:right;
+    font-size:14px;
+    color:#333;
+    line-height:1.55;
+    white-space:nowrap;
+    padding-left:20px;
+  }
+  .entry-right .amount { font-weight:700; font-size:16px; color:#1c1f26; }
+  .entry-right .status { color:#1c9d4b; font-weight:700; text-transform:lowercase; }
+
+  @media (max-width:700px){
+    header{padding:12px 18px;}
+    .page{padding:0 16px;}
+    .entry{flex-direction:column; gap:14px;}
+    .entry-right{text-align:left; padding-left:0;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="top-strip"></div>
+
+  <header>
+    <div class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="14" width="4" height="7" fill="#fff"/>
+          <rect x="10" y="9" width="4" height="12" fill="#fff"/>
+          <rect x="17" y="3" width="4" height="18" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <!-- <div class="name">UNIVERSITY</div>
+        <div class="sub">PORTAL</div> -->
+      </div>
+    </div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="password.html">Change Password</a>
+      <a href="#">Logout</a>
+    </nav>
+  </header>
+
+  <div class="page">
+
+    <div class="card">
+      <div class="avatar"></div>
+      <div class="profile-info">
+        <div class="greeting">Hi, SAKSHAM GROVER</div>
+        <div class="line">KAPIL GROVER</div>
+        <div class="line">2310992200</div>
+      </div>
+    </div>
+
+    <div class="receipt-card">
+      <div class="receipt-title">Payment Receipt</div>
+
+      <div class="entry">
+        <div class="entry-left">
+          <div class="term">JUL-JUN 2026-27</div>
+          <div class="addr">
+            CHANDIGARH<br>
+            SECTOR 17 BUS STAND<br>
+            ROUTE NO 03
+          </div>
+          <div class="fee-line">Bus Fee: 46000</div>
+          <div class="fee-line">Due Amount: <b class="due">46000</b></div>
+          <div class="fee-line">Paid Amount: <b class="paid">46000</b></div>
+          <div class="valid">Valid Upto <span>30-JUN-2027</span></div>
+        </div>
+        <div class="entry-right">
+          <div class="amount">Rs. 46000</div>
+          <div class="status">success</div>
+          <div>UT34786</div>
+          <div>pay_A8KxM4nZ7Lp92c</div>
+          <div>28-June-2026</div>
+          <div>05:46:01 PM</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-left">
+          <div class="term">JUL-JUN 2025-26</div>
+          <div class="addr">
+            CHANDIGARH<br>
+            SECTOR 17 BUS STAND<br>
+            ROUTE NO 03
+          </div>
+          <div class="fee-line">Bus Fee: 43000</div>
+          <div class="fee-line">Due Amount: <b class="due">43000</b></div>
+          <div class="fee-line">Paid Amount: <b class="paid">43000</b></div>
+          <div class="valid">Valid Upto <span>30-JUN-2026</span></div>
+        </div>
+        <div class="entry-right">
+          <div class="amount">Rs. 43000</div>
+          <div class="status">success</div>
+          <div>UT29152</div>
+          <div>pay_QYNNcz967BX17b</div>
+          <div>23-May-2025</div>
+          <div>06:17:01 PM</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-left">
+          <div class="term">JUL-JUN 2024-25</div>
+          <div class="addr">
+            CHANDIGARH<br>
+            SECTOR 17 BUS STAND<br>
+            ROUTE NO 03
+          </div>
+          <div class="fee-line">Bus Fee: 40000</div>
+          <div class="fee-line">Due Amount: <b class="due">40000</b></div>
+          <div class="fee-line">Paid Amount: <b class="paid">40000</b></div>
+          <div class="valid">Valid Upto <span>30-JUN-2025</span></div>
+        </div>
+        <div class="entry-right">
+          <div class="amount">Rs. 40000</div>
+          <div class="status">success</div>
+          <div>UT20142</div>
+          <div>pay_OR1xftB5bTWzdw</div>
+          <div>25-Jun-2024</div>
+          <div>08:12:04 PM</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-left">
+          <div class="term">JUL-JUN 2023-24</div>
+          <div class="addr">
+            CHANDIGARH<br>
+            SECTOR 17 BUS STAND<br>
+            ROUTE NO 03
+          </div>
+          <div class="fee-line">Bus Fee: 37000</div>
+          <div class="fee-line">Due Amount: <b class="due">37000</b></div>
+          <div class="fee-line">Paid Amount: <b class="paid">37000</b></div>
+          <div class="valid">Valid Upto <span>30-JUN-2024</span></div>
+        </div>
+        <div class="entry-right">
+          <div class="amount">Rs. 37000</div>
+          <div class="status">success</div>
+          <div>UT12374</div>
+          <div>112965741364</div>
+          <div>07-Aug-2023</div>
+          <div>07:37:26 PM</div>
+        </div>
+      </div>
+
+      <!-- <div class="entry">
+        <div class="entry-left">
+          <div class="term">JUL-JUN 2024-25</div>
+          <div class="addr">
+            CITY NAME<br>
+            PICKUP POINT<br>
+            ROUTE NO 03
+          </div>
+          <div class="fee-line">Bus Fee: 40000</div>
+          <div class="fee-line">Due Amount: <b class="due">40000</b></div>
+          <div class="fee-line">Paid Amount: <b class="paid">40000</b></div>
+          <div class="valid">Valid Upto <span>30-JUN-2025</span></div>
+        </div>
+        <div class="entry-right">
+          <div class="amount">Rs. 40000</div>
+          <div class="status">success</div>
+          <div>UT20142</div>
+          <div>pay_XXXXXXXXXXXX</div>
+          <div>25-Jun-2024</div>
+          <div>08:12:04 PM</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-left">
+          <div class="term">JUL-JUN 2024-25</div>
+          <div class="addr">
+            CITY NAME<br>
+            PICKUP POINT<br>
+            ROUTE NO 03
+          </div>
+          <div class="fee-line">Bus Fee: 40000</div>
+          <div class="fee-line">Due Amount: <b class="due">40000</b></div>
+          <div class="fee-line">Paid Amount: <b class="paid">40000</b></div>
+          <div class="valid">Valid Upto <span>30-JUN-2025</span></div>
+        </div>
+        <div class="entry-right">
+          <div class="amount">Rs. 40000</div>
+          <div class="status">success</div>
+          <div>UT20142</div>
+          <div>pay_XXXXXXXXXXXX</div>
+          <div>25-Jun-2024</div>
+          <div>08:12:04 PM</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-left">
+          <div class="term">JUL-JUN 2024-25</div>
+          <div class="addr">
+            CITY NAME<br>
+            PICKUP POINT<br>
+            ROUTE NO 03
+          </div>
+          <div class="fee-line">Bus Fee: 40000</div>
+          <div class="fee-line">Due Amount: <b class="due">40000</b></div>
+          <div class="fee-line">Paid Amount: <b class="paid">40000</b></div>
+          <div class="valid">Valid Upto <span>30-JUN-2025</span></div>
+        </div>
+        
+        <div class="entry-right">
+          <div class="amount">Rs. 40000</div>
+          <div class="status">success</div>
+          <div>UT20142</div>
+          <div>pay_XXXXXXXXXXXX</div>
+          <div>25-Jun-2024</div>
+          <div>08:12:04 PM</div> -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
